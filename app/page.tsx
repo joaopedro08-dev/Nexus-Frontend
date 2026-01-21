@@ -4,6 +4,7 @@ import Header from "@/components/app/header";
 import Main from "@/components/app/main";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import { useState } from "react";
+import { SpeedInsights } from "@vercel/speed-insights/next"
 
 const containerVariants: Variants = {
     hidden: { opacity: 0 },
@@ -18,18 +19,18 @@ const containerVariants: Variants = {
 
 const itemVariants: Variants = {
     hidden: { opacity: 0, y: 20 },
-    visible: { 
-        opacity: 1, 
+    visible: {
+        opacity: 1,
         y: 0,
-        transition: { 
-            duration: 0.5, 
-            ease: "easeOut" 
+        transition: {
+            duration: 0.5,
+            ease: "easeOut"
         }
     },
-    exit: { 
-        opacity: 0, 
-        y: -20, 
-        transition: { duration: 0.3 } 
+    exit: {
+        opacity: 0,
+        y: -20,
+        transition: { duration: 0.3 }
     }
 };
 
@@ -41,7 +42,7 @@ export default function Page() {
     };
 
     return (
-        <motion.div 
+        <motion.div
             initial="hidden"
             animate="visible"
             variants={containerVariants}
@@ -51,7 +52,7 @@ export default function Page() {
                 <Header onChatCleared={handleChatCleared} />
             </motion.div>
 
-            <motion.div 
+            <motion.div
                 variants={itemVariants}
                 className="pt-16"
             >
@@ -63,6 +64,7 @@ export default function Page() {
                         exit={{ opacity: 0, x: -10 }}
                         transition={{ duration: 0.4, ease: "easeInOut" }}
                     >
+                        <SpeedInsights />
                         <Main />
                     </motion.div>
                 </AnimatePresence>
