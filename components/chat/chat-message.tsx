@@ -18,17 +18,28 @@ export function ChatMessage({ msg, onCopy }: ChatMessageProps) {
                 <div className={`mt-1 p-2 rounded-xl h-9 w-9 shrink-0 flex items-center justify-center shadow-sm ${isAi ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>
                     {isAi ? <Sparkles className="h-5 w-5" /> : <User2 className="h-5 w-5" />}
                 </div>
-                
+
                 <div className={`flex flex-col gap-1.5 min-w-0 ${msg.sender === "user" ? "items-end" : "items-start"}`}>
                     <div className={`px-4 py-3 rounded-2xl text-sm leading-relaxed shadow-sm transition-all overflow-hidden ${msg.sender === "user" ? "bg-primary text-primary-foreground rounded-tr-none" : "bg-card border border-border text-foreground rounded-tl-none w-full"}`}>
-                        
+
                         <div className="wrap-break-word">
                             {isAi ? (
                                 <div className="prose prose-sm dark:prose-invert max-w-none overflow-x-auto">
-                                    <ReactMarkdown 
+                                    <ReactMarkdown
                                         remarkPlugins={[remarkGfm]}
                                         components={{
                                             p: ({ children }) => <p className="mb-4 last:mb-0 leading-relaxed">{children}</p>,
+                                            a: ({ href, children }) => (
+                                                <a
+                                                    href={href}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="text-muted-foreground underline underline-offset-2 hover:opacity-80"
+                                                >
+                                                    {children}
+                                                </a>
+                                            ),
+                                            li: ({ children }) => <li className="mb-2 mt-2 leading-relaxed">{children}</li>,
                                             code: ({ inline, className, children, ...props }: any) => {
                                                 const match = /language-(\w+)/.exec(className || '');
                                                 const codeString = String(children).replace(/\n$/, '');
@@ -58,20 +69,20 @@ export function ChatMessage({ msg, onCopy }: ChatMessageProps) {
 
                         {msg.imageUrl && (
                             <div className="mt-4 rounded-lg overflow-hidden border border-black/5 dark:border-white/10">
-                                <img 
-                                    src={msg.imageUrl} 
-                                    className="max-h-80 w-auto object-contain mx-auto" 
-                                    alt="Conteúdo enviado" 
+                                <img
+                                    src={msg.imageUrl}
+                                    className="max-h-80 w-auto object-contain mx-auto"
+                                    alt="Conteúdo enviado"
                                 />
                             </div>
                         )}
                     </div>
-                    
+
                     <span className="text-[10px] font-medium opacity-50 tracking-tighter uppercase px-1">
                         {msg.createdAt}
                     </span>
                 </div>
             </div>
-        </div>
+        </div >
     );
 }
